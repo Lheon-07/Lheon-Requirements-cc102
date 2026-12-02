@@ -1,0 +1,65 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int choice, id, room;
+    int occupied[10] = {0};
+    int capacity[10] = {2, 2, 3, 3, 1, 1, 2, 2, 3, 3};
+
+    do {
+cout << "\n   UNIVERSITY HOUSING SYSTEM    \n";
+cout << "1. Register Student\n";
+cout << "2. Assign Dorm Room\n";
+cout << "3. Roommate Request\n";
+cout << "4. View Room Occupancy\n";
+cout << "0. Exit\n";
+cout << "Choice: ";
+cin >> choice;
+
+switch (choice) {
+case 1:
+cout << "Enter Student ID: ";
+cin >> id;
+cout << "Student registered!\n";
+break;
+
+case 2:
+cout << "Enter Student ID: ";
+cin >> id;
+cout << "Enter Room (0-9): ";
+cin >> room;
+
+if (room >= 0 && room < 10 &&
+    occupied[room] < capacity[room]) {
+    occupied[room]++;
+cout << "Room assigned successfully!\n";
+} else {
+cout << "Room unavailable!\n";
+                }
+break;
+
+case 3:
+cout << "Enter Roommate ID: ";
+cin >> id;
+cout << "Roommate request submitted!\n";
+break;
+
+case 4:
+for (int i = 0; i < 10; i++)
+cout << "Room " << i << ": "
+<< occupied[i] << "/"
+<< capacity[i] << endl;
+break;
+
+case 0:
+cout << "Thank you!\n";
+break;
+
+default:
+cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
